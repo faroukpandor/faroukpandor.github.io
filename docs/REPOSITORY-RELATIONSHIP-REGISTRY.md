@@ -9,6 +9,14 @@
 
 > **Important:** This is a discovery and governance register, not proof that Farouk owns every enterprise, domain, codebase, dataset, brand, deployment or commercial relationship listed here. GitHub account visibility/access does not establish ownership. Unverified classifications must remain unverified until evidence is reviewed.
 
+## Latest supplementary portfolio-control evidence — 2026-11-29
+
+The canonical inventory's **last full reconciliation remains 2026-11-09**. Do not change that date based on a supplementary branch/PR audit.
+
+- **Portfolio-wide branch and open-PR evidence:** [Draft PR #161 — 21 November audit handover](https://github.com/faroukpandor/faroukpandor.github.io/pull/161). It records 289 account-owned repositories, 2,251 branch references, 182 open PRs (131 draft, 51 ready), and 692 unlinked non-default non-fork branches. This is a first-pass inventory, not proof of ownership, staleness, mergeability, or deletion safety. The audit PR is unmerged and must be reviewed before treating its evidence files as canonical.
+- **DGE enquiry security handover:** [Draft PR #152 — current-main enquiry security gap](https://github.com/faroukpandor/MOKORO---Digital-Growth-Engine/pull/152). It records source-level wildcard-CORS and non-fail-closed rate-limit findings, shared Preview KV declarations, and the remaining owner-controlled Cloudflare acceptance gates. This is documentation-only and does not activate the proposed PR #146 remediation.
+- **Control rule:** treat PR #161 and PR #152 as supplementary pending evidence until individually reviewed. Keep client/partner repositories in their separate approval lane. Do not classify branches as stale or delete them from age/name alone.
+
 ## Ultimate competitor-app portfolio register
 
 - **Self-reliance / practical living publishing opportunity:** [The Amish Ways Competitor Opportunity — Digital Asset Plan](./COMPETITOR-AMISH-WAYS-DIGITAL-ASSET-PLAN.md). Discovery-stage proposal only; complete the overlap and demand audits before creating a new repository, launching a brand or claiming revenue.
