@@ -292,3 +292,19 @@ The owner cites prior chatbot work associated with yellowblue.co.bw. YellowBlue 
 - **Current state:** scope and routing documented; no global master repository, taxonomic database, ingestion pipeline, public deployment or automated cross-repository sync has been created.
 - **Next gate:** perform read-only inventory of relevant repositories and data sources, confirm ownership/licences and define a pilot data model before creating a dedicated master repository or modifying individual organism dossiers.
 - **Scientific and ethical controls:** distinguish cellular organisms from acellular agents and genetic elements; preserve source provenance and uncertainty; protect sensitive localities; observe biosafety, access and benefit-sharing requirements. No commercial, collection or research permissions are inferred from public records.
+
+
+## Mell & Lin Enterprises (Pty) Ltd — BW Branded Mats
+
+- **Canonical company repository:** [Mell-Lin](https://github.com/faroukpandor/Mell-Lin) — private company workspace; initial business foundation and portfolio integration plan added on a review branch on 2026-11-30.
+- **Business identity:** Mell & Lin Enterprises (Pty) Ltd, trading as BW Branded Mats (user-provided / established portfolio context).
+- **Group governance:** MOKORO Enterprise OS provides portfolio-level governance and visibility only; Mell-Lin remains the company-specific source of truth.
+- **Digital implementation:** MOKORO Digital Growth Engine may provide separately scoped website, catalogue, RFQ or automation work after explicit approval. No contract, data-sharing or deployment is implied.
+- **Discovery/comparison:** EverythingCity may become a distribution or comparison channel only with company approval and evidence-backed listings.
+- **Creative services:** BrandCraft Alchemist may provide separately approved creative work; no transfer of brand or artwork ownership is implied.
+- **Host census:** `bwbrandedmats` is now recorded as a recognised but unprobed identifier in MOKORO Enterprise OS. No live domain, DNS, Vercel/Pages deployment or domain ownership has been verified.
+- **Commercial status:** Product range, suppliers, manufacturing/outsourcing model, customers, pricing, margins, fulfilment and current web presence remain unverified pending company materials.
+- **Confidentiality:** Keep company registration, tax, banking, tender, customer, supplier and negotiated commercial records out of Git and out of the general portfolio index. Do not duplicate operational records between repositories.
+- **Evidence discipline:** Do not claim product certifications, manufacturing capability, stock, lead times, warranties, customer results or market prices without current evidence.
+- **Next gate:** validate product catalogue and specifications, supplier capability/quotes, customer/order examples, current web channels and order-to-delivery workflow before selecting the first commercial or software pilot.
+
