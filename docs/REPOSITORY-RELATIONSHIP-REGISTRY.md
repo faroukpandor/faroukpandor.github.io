@@ -292,3 +292,21 @@ The owner cites prior chatbot work associated with yellowblue.co.bw. YellowBlue 
 - **Current state:** scope and routing documented; no global master repository, taxonomic database, ingestion pipeline, public deployment or automated cross-repository sync has been created.
 - **Next gate:** perform read-only inventory of relevant repositories and data sources, confirm ownership/licences and define a pilot data model before creating a dedicated master repository or modifying individual organism dossiers.
 - **Scientific and ethical controls:** distinguish cellular organisms from acellular agents and genetic elements; preserve source provenance and uncertainty; protect sensitive localities; observe biosafety, access and benefit-sharing requirements. No commercial, collection or research permissions are inferred from public records.
+
+
+## Mell & Lin Enterprises (Pty) Ltd — BW Branded Mats
+
+- **Canonical company repository:** [Mell-Lin](https://github.com/faroukpandor/Mell-Lin) — private company workspace; default `main` was a placeholder at review time, while the existing Business OS is on [`arena/9cd6bb80-mell-lin`](https://github.com/faroukpandor/Mell-Lin/tree/arena/9cd6bb80-mell-lin). [Integration PR #2](https://github.com/faroukpandor/Mell-Lin/pull/2) proposes bringing that existing application and the portfolio governance review into `main`; not merged.
+- **Business identity:** Mell & Lin Enterprises (Pty) Ltd, trading as BW Branded Mats (user-provided / established portfolio context).
+- **Business OS:** React/Vite local-first prototype with catalogue/CMS, quotations, tenders, compliance, tax, CRM, supply and readiness modules. It is not a deployed multi-tenant SaaS. The 30 November handover reports 23 unit tests and 13 server-render checks passing; this review did not rerun them.
+- **Group governance:** MOKORO Enterprise OS provides portfolio-level governance and visibility only; Mell-Lin remains the company-specific source of truth.
+- **Digital implementation:** MOKORO Digital Growth Engine may provide separately scoped website, catalogue, RFQ or automation work after explicit approval. No contract, data-sharing or deployment is implied.
+- **Discovery/comparison:** EverythingCity may become a distribution or comparison channel only with company approval and evidence-backed listings.
+- **Creative services:** BrandCraft Alchemist may provide separately approved creative work; no transfer of brand or artwork ownership is implied.
+- **Host census:** `bwbrandedmats` is recorded as a recognised but unprobed identifier in [MOKORO Enterprise OS PR #138](https://github.com/faroukpandor/MOKORO-ENTERPRISE-OS/pull/138). No live domain, DNS, Vercel/Pages deployment or domain ownership has been verified.
+- **Commercial status:** Existing Linear workstreams include institutional matting quotations and tender preparation. The BPSC RFQ is recorded as not submitted, with no physical delivery receipt evidenced. Do not represent quotations as orders, awards or collected revenue without evidence.
+- **Security:** The existing Business OS seed file contains customer contact details, named supplier records and commercial values. [Linear issue FAR-250](https://linear.app/faroukpandor/issue/FAR-250/security-review-and-sanitise-mell-lin-business-os-seed-data-before) tracks review and sanitisation before wider access or public release.
+- **Confidentiality:** Keep company registration, tax, banking, tender, customer, supplier and negotiated commercial records out of the general portfolio index. Do not duplicate operational records between repositories.
+- **Evidence discipline:** Do not claim product certifications, manufacturing capability, stock, lead times, warranties, customer results or market prices without current evidence.
+- **Next gate:** review seeded-data privacy, independently rerun the Business OS tests/build, validate tax/procurement logic, and verify the hosting/deployment position before merging or publishing.
+
