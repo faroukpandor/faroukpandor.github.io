@@ -9,6 +9,14 @@
 
 > **Important:** This is a discovery and governance register, not proof that Farouk owns every enterprise, domain, codebase, dataset, brand, deployment or commercial relationship listed here. GitHub account visibility/access does not establish ownership. Unverified classifications must remain unverified until evidence is reviewed.
 
+## Latest supplementary portfolio-control evidence — 2026-11-29
+
+The canonical inventory's **last full reconciliation remains 2026-11-09**. Do not change that date based on a supplementary branch/PR audit.
+
+- **Portfolio-wide branch and open-PR audit:** [Draft PR #161 — 21 November audit handover](https://github.com/faroukpandor/faroukpandor.github.io/pull/161) is under a **blocking privacy/security hold**. Its public diff includes internal metadata for currently private repositories, including branch names/SHAs and open-PR metadata, plus client/partner operational findings. Do not merge, cite as public evidence, or rely on its raw files. The complete audit belongs in a private, access-controlled workspace. A public report must be rebuilt from a public-only, visibility-filtered dataset with client/partner details excluded. A later deletion commit would not erase the exposed prior commit history; any history rewrite or branch deletion requires separate owner approval.
+- **DGE enquiry security handover:** [Draft PR #152 — current-main enquiry security gap](https://github.com/faroukpandor/MOKORO---Digital-Growth-Engine/pull/152). It records source-level wildcard-CORS and non-fail-closed rate-limit findings, shared Preview KV declarations, and the remaining owner-controlled Cloudflare acceptance gates. This is documentation-only and does not activate the proposed PR #146 remediation.
+- **Control rule:** PR #161 is blocked and must not be used as evidence until private metadata is contained and a public-safe replacement is produced. PR #152 remains supplementary pending evidence until individually reviewed. Keep client/partner repositories in their separate approval lane. Do not classify branches as stale or delete them from age/name alone.
+
 ## Ultimate competitor-app portfolio register
 
 - **Self-reliance / practical living publishing opportunity:** [The Amish Ways Competitor Opportunity — Digital Asset Plan](./COMPETITOR-AMISH-WAYS-DIGITAL-ASSET-PLAN.md). Discovery-stage proposal only; complete the overlap and demand audits before creating a new repository, launching a brand or claiming revenue.
