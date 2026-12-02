@@ -41,8 +41,13 @@ jobs:
           rm -rf _site
           mkdir -p _site/data
           cp index.html portfolio.html portfolio-map.html professional-record.html website-health-check.html sourcing-economics.html privacy.html 404.html robots.txt sitemap.xml _site/
-          cp -R assets _site/
+          mkdir -p _site/assets/css _site/assets/img _site/assets/js
+          cp assets/css/site.css _site/assets/css/
+          cp assets/img/og-cover.jpg _site/assets/img/
+          cp assets/js/index-intake.mjs assets/js/print-record.mjs assets/js/health-check.mjs assets/js/sourcing-workbench.mjs assets/js/landed-economics.mjs assets/js/demand-router.mjs _site/assets/js/
           cp data/public-projects.json _site/data/
+          test ! -e _site/assets/js/opportunity-ops.mjs
+          test ! -e _site/assets/js/portfolio-control.mjs
           test ! -e _site/portfolio-control.html
           test ! -e _site/data/repository-inventory.json
           test ! -e _site/data/portfolio-opportunity-register.json
