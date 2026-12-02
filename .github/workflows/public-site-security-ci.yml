@@ -1,0 +1,50 @@
+name: Public Site Security CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-site-security-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Run unit and site integrity tests
+        run: npm test
+      - name: Run static security and portfolio verification
+        run: npm run verify
+      - name: Assemble and inspect public Pages artifact without deploying
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site/data
+          cp index.html portfolio.html portfolio-map.html professional-record.html website-health-check.html sourcing-economics.html privacy.html 404.html robots.txt sitemap.xml _site/
+          cp -R assets _site/
+          cp data/public-projects.json _site/data/
+          test ! -e _site/portfolio-control.html
+          test ! -e _site/data/repository-inventory.json
+          test ! -e _site/data/portfolio-opportunity-register.json
+          test ! -e _site/data/portfolio-opportunity-register.csv
+          test ! -e _site/data/portfolio-dashboard-summary.json
+          test ! -e _site/data/next-actions
+          test ! -e _site/data/market-signals
+          if grep -R -E 'MOKORO-ENTERPRISE-OS|FAROUKPANDORCONSULTANT|YELLOW-BLUE-CARGO|MORUA-JUNCTION' _site; then
+            echo 'Internal/client repository identifier found in public artifact'
+            exit 1
+          fi
+          echo 'Public artifact allowlist and sensitive-name checks passed.'
