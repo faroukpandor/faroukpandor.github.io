@@ -1,3 +1,29 @@
+name: Market Signal Monitor
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-signal-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch official signal sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p data/market-signals
+          python - <<'PY'
           import hashlib, json, pathlib, urllib.request
           from datetime import datetime, timezone
           sources = [
@@ -64,13 +90,12 @@
           PY
           cat signal-health.md >> "$GITHUB_STEP_SUMMARY"
           rm signal-health.md
-      - name: Setup Node for signal digest
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Normalise & deduplicate market signal digest
+      - name: Normalise and deduplicate market signal digest
         run: node scripts/market-signals.mjs process
-      - name: Commit changed evidence snapshots
+      - name: Commit changed evidence snapshots only
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
