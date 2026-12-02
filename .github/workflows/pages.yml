@@ -3,18 +3,8 @@ name: Validate and Deploy Public Site
 on:
   pull_request:
     branches: [main]
-    paths:
-      - '*.html'
-      - 'assets/**'
-      - 'data/public-projects.json'
-      - 'scripts/security-audit.mjs'
-      - 'scripts/verify-public-portfolio.mjs'
-      - 'tests/**'
-      - 'package.json'
-      - 'package-lock.json'
-      - 'robots.txt'
-      - 'sitemap.xml'
-      - '.github/workflows/**'
+    paths-ignore:
+      - 'data/market-signals/**'
   push:
     branches: [main]
     paths:
