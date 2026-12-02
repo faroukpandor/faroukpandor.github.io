@@ -28,21 +28,18 @@ jobs:
       - name: Assemble clean public _site artifact (exclude docs, raw snapshots, documents and tests)
         run: |
           rm -rf _site
-          mkdir -p _site/data/next-actions _site/data/market-signals
-          cp *.html robots.txt sitemap.xml _site/
+          mkdir -p _site/data
+          cp index.html portfolio.html portfolio-map.html professional-record.html website-health-check.html sourcing-economics.html privacy.html 404.html robots.txt sitemap.xml _site/
           cp -R assets _site/
-          cp data/public-projects.json \
-             data/repository-inventory.json \
-             data/portfolio-opportunity-register.json \
-             data/portfolio-opportunity-register.csv \
-             data/portfolio-dashboard-summary.json \
-             _site/data/
-          cp data/next-actions/NEXT-ACTION-QUEUE.json \
-             data/next-actions/NEXT-ACTION-QUEUE.csv \
-             _site/data/next-actions/
-          cp data/market-signals/SIGNAL-DIGEST.json \
-             data/market-signals/SIGNAL-DIGEST.md \
-             _site/data/market-signals/
+          cp data/public-projects.json _site/data/
+          test ! -e _site/portfolio-control.html
+          test ! -e _site/data/repository-inventory.json
+          test ! -e _site/data/portfolio-opportunity-register.json
+          test ! -e _site/data/portfolio-opportunity-register.csv
+          test ! -e _site/data/portfolio-dashboard-summary.json
+          test ! -e _site/data/next-actions
+          test ! -e _site/data/market-signals
+          echo 'Public artifact allowlist verified: no internal portfolio registers, queue, dashboard or control page.'
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
