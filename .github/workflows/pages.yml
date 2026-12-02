@@ -3,8 +3,32 @@ name: Validate and Deploy Public Site
 on:
   pull_request:
     branches: [main]
+    paths:
+      - '*.html'
+      - 'assets/**'
+      - 'data/public-projects.json'
+      - 'scripts/security-audit.mjs'
+      - 'scripts/verify-public-portfolio.mjs'
+      - 'tests/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - '.github/workflows/**'
   push:
     branches: [main]
+    paths:
+      - '*.html'
+      - 'assets/**'
+      - 'data/public-projects.json'
+      - 'scripts/security-audit.mjs'
+      - 'scripts/verify-public-portfolio.mjs'
+      - 'tests/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - '.github/workflows/**'
   workflow_dispatch:
 
 permissions:
@@ -71,4 +95,46 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v4          import hashlib, json, pathlib, urllib.request
+          from datetime import datetime, timezone
+          sources = [
+              ('npc-national-development-plans', 'https://www.npc.gov.bw/national-development-plans'),
+              ('government-business-opportunities', 'https://www.gov.bw/doing-business/identified-possible-business-opportunities'),
+              ('bitc-investment-areas', 'https://www.bitc.co.bw/invest/investment-areas/'),
+          ]
+          out = pathlib.Path('data/market-signals')
+          for name, url in sources:
+              record_path = out / f'{name}.json'
+              html_path = out / f'{name}.html'
+              existing = json.loads(record_path.read_text()) if record_path.exists() else {}
+              try:
+                  req = urllib.request.Request(url, headers={'User-Agent': 'Farouk-Market-Signal-Monitor/1.0'})
+                  body = urllib.request.urlopen(req, timeout=30).read()
+                  digest = hashlib.sha256(body).hexdigest()
+                  # Preserve the last unchanged evidence record. This prevents a
+                  # timestamp-only commit and an unnecessary downstream workflow run.
+                  if existing.get('status') == 'FETCHED' and existing.get('sha256') == digest:
+                      if not html_path.exists() or hashlib.sha256(html_path.read_bytes()).hexdigest() != digest:
+                          html_path.write_bytes(body)
+                      continue
+                  html_path.write_bytes(body)
+                  record = {
+                      'source': url,
+                      'status': 'FETCHED',
+                      'retrieved_utc': datetime.now(timezone.utc).isoformat(),
+                      'sha256': digest,
+                  }
+              except Exception as e:
+                  error = str(e)
+                  # Retain the last good HTML. Do not create a new commit every
+                  # week for an identical, already-recorded fetch error.
+                  if existing.get('status') == 'ERROR' and existing.get('error') == error:
+                      continue
+                  record = {
+                      'source': url,
+                      'status': 'ERROR',
+                      'attempted_utc': datetime.now(timezone.utc).isoformat(),
+                      'error': error,
+                  }
+              record_path.write_text(json.dumps(record, indent=2) + '\n')
+
