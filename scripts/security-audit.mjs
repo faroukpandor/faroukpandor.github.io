@@ -17,21 +17,12 @@ const PUBLIC_HTML_PAGES = [
   'professional-record.html',
   'website-health-check.html',
   'sourcing-economics.html',
-  'portfolio-control.html',
   'privacy.html',
   '404.html',
 ];
 
 const PUBLIC_DATA_FILES = [
   'data/public-projects.json',
-  'data/repository-inventory.json',
-  'data/portfolio-opportunity-register.json',
-  'data/portfolio-opportunity-register.csv',
-  'data/portfolio-dashboard-summary.json',
-  'data/next-actions/NEXT-ACTION-QUEUE.json',
-  'data/next-actions/NEXT-ACTION-QUEUE.csv',
-  'data/market-signals/SIGNAL-DIGEST.json',
-  'data/market-signals/SIGNAL-DIGEST.md',
 ];
 
 const FORBIDDEN_TRACKED_EXTENSIONS = /\.(env|pem|key|p12|pfx|pkcs12|jks|keystore|sqlite|db|docx|pdf)$/i;
