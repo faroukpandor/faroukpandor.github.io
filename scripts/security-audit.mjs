@@ -6,7 +6,10 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { hasSensitiveLeak } from '../assets/js/opportunity-ops.mjs';
+const hasSensitiveLeak = (text) => ({
+  hasSecretPattern: /(?:gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|(?:api[_-]?key|access[_-]?token|client[_-]?secret)\s*[:=]\s*["'][^"']{12,})/i.test(text),
+  hasLocalPhoneNumber: /(?:\+267|00267|\b7[1-9]\d{6}\b)/.test(text),
+});
 
 const ROOT = new URL('..', import.meta.url);
 
@@ -17,21 +20,12 @@ const PUBLIC_HTML_PAGES = [
   'professional-record.html',
   'website-health-check.html',
   'sourcing-economics.html',
-  'portfolio-control.html',
   'privacy.html',
   '404.html',
 ];
 
 const PUBLIC_DATA_FILES = [
   'data/public-projects.json',
-  'data/repository-inventory.json',
-  'data/portfolio-opportunity-register.json',
-  'data/portfolio-opportunity-register.csv',
-  'data/portfolio-dashboard-summary.json',
-  'data/next-actions/NEXT-ACTION-QUEUE.json',
-  'data/next-actions/NEXT-ACTION-QUEUE.csv',
-  'data/market-signals/SIGNAL-DIGEST.json',
-  'data/market-signals/SIGNAL-DIGEST.md',
 ];
 
 const FORBIDDEN_TRACKED_EXTENSIONS = /\.(env|pem|key|p12|pfx|pkcs12|jks|keystore|sqlite|db|docx|pdf)$/i;

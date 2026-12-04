@@ -9,11 +9,10 @@ const PAGES = [
   'professional-record.html',
   'website-health-check.html',
   'sourcing-economics.html',
-  'portfolio-control.html',
   'privacy.html',
 ];
 
-test('all 8 public HTML pages pass CSS class coverage and balanced landmark parity', () => {
+test('all public HTML pages pass CSS class coverage and balanced landmark parity', () => {
   const css = readFileSync(new URL('../assets/css/site.css', import.meta.url), 'utf8');
   for (const page of PAGES) {
     const html = readFileSync(new URL('../' + page, import.meta.url), 'utf8');

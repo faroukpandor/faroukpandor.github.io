@@ -10,7 +10,6 @@ const allPages = [
   'professional-record.html',
   'website-health-check.html',
   'sourcing-economics.html',
-  'portfolio-control.html',
   'privacy.html',
   '404.html',
 ];

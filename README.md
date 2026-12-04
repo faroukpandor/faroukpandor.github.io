@@ -1,51 +1,38 @@
-# Farouk Pandor — Personal Brand & Professional Portfolio
+# Farouk Pandor — Professional Portfolio
 
-Canonical public publishing site for Farouk Pandor.
-
-This repository is the presentation layer for a broader professional and enterprise ecosystem. It routes visitors to evidence, professional records, research and canonical enterprise repositories rather than duplicating enterprise products.
+This repository is the **public presentation layer** for Farouk Pandor. It contains public-facing identity, professional information, approved project destinations, publications and browser-based tools.
 
 ## Deployment
-Designed for GitHub Pages at https://faroukpandor.github.io/ using a static, provider-portable architecture with no runtime server, database or paid SaaS dependency.
 
-## Trust rules
-- Do not present historical concepts as active enterprises without confirmation.
-- Do not present client or third-party assets as Farouk-owned.
-- Distinguish documented evidence from self-reported or unverified claims.
-- Do not imply professional licensure or regulated authority without current evidence.
-- Keep enterprise-specific functionality in its canonical repository.
+Published at https://faroukpandor.github.io/ using GitHub Pages and a static, provider-portable architecture.
 
-## Ultimate ideal competitor apps and earning portfolio
-The long-term competitor-benchmark and app-build roadmap is maintained in [docs/ULTIMATE-IDEAL-COMPETITOR-APPS.md](docs/ULTIMATE-IDEAL-COMPETITOR-APPS.md). It covers first-wave commercial products, competitor sets to benchmark, additional app opportunities, existing assets to audit, and conditional repository names. This is a research/roadmap register—not a claim that listed apps are built or earning revenue. Audit and validate demand before creating duplicate repositories.
+The deployment workflow assembles an explicit allowlist into `_site`. Only approved HTML pages, static assets and `data/public-projects.json` are published by the workflow.
 
-## Public pages and static tools
+## Public/private boundary
 
-- `index.html` — Problem-first routing homepage with consent-aware portable intake (`PORTABLE-OPPORTUNITY-INTAKE` JSON/clipboard fallback).
-- `portfolio.html` & `portfolio-map.html` — Connected capabilities, verified public destinations and visual/non-visual routing map.
-- `professional-record.html` — Conservative education, experience and continuing-development record with print styling.
-- `website-health-check.html` — Free offline-first 6-area Website & Digital Presence Health Check tool (CC BY 4.0, Markdown/JSON/PDF export).
-- `sourcing-economics.html` — Offline-first Botswana landed economics & working-capital calculator (`assets/js/landed-economics.mjs`) and deterministic `GH-68` demand qualification router (`assets/js/demand-router.mjs`).
-- `portfolio-control.html` — Stage 1 static portfolio control dashboard, one-next-action ageing queue, market-signal health and read-only repository catalogue (generated via `npm run generate`).
-- `privacy.html` — Privacy notice, zero-tracking status, ownership boundaries and disclosure rules.
-- `404.html` — Branded not-found page (`noindex,follow`, intentionally excluded from `sitemap.xml`) that routes visitors back to a working page instead of the default GitHub Pages error screen.
+- This repository intentionally remains **public**.
+- Internal portfolio operations, opportunity/customer registers, repository inventories, action queues, commercial intelligence, security findings and working dashboards belong in the **private** `faroukpandor/fpcc` control centre.
+- Do not place internal records, private customer or supplier information, credentials, working notes or operational dashboards in this repository.
+- Public project destinations must be reviewed and verified before publication.
+- Client and third-party assets must not be represented as Farouk-owned without evidence and permission.
 
-## Verification, schemas and operator CLI
+## Public pages and tools
 
-Run the offline test suite and CI verification checks locally:
+- `index.html` — public homepage and enquiry routing.
+- `portfolio.html` and `portfolio-map.html` — public capability and project routing.
+- `professional-record.html` — public professional record.
+- `website-health-check.html` — browser-local website diagnostic tool.
+- `sourcing-economics.html` — offline-first sourcing and landed-cost calculator.
+- `privacy.html` — privacy and disclosure notice.
+- `404.html` — branded not-found page.
+
+## Verification
+
+Run:
 
 ```bash
 npm test
 npm run verify
 ```
 
-- `scripts/opportunity-cli.mjs` — CLI helpers (`route`, `intake-to-record`, `landed`, `validate-schemas`) backed by JSON Schemas in `templates/SCHEMAS/`.
-- `scripts/market-signals.mjs` — Normalises, hashes, deduplicates and checks staleness across cached official signal snapshots (`data/market-signals/SIGNAL-DIGEST.{json,md}`).
-
-## Operating layer (internal governance)
-
-The [personal assistant / project manager mandate](docs/PA-PM-MANDATE.md) sets the working rules, evidence levels, risk tiers and approval boundaries. The canonical [next-action queue](data/next-actions/NEXT-ACTION-QUEUE.json) (also available as [CSV](data/next-actions/NEXT-ACTION-QUEUE.csv)) carries exactly one next action per active opportunity, synced with [data/portfolio-opportunity-register.json](data/portfolio-opportunity-register.json) and verified via `node scripts/portfolio-ops.mjs verify`. These are internal operating records; they are not claims of revenue, certification, readiness or compliance, and they must not contain customer, supplier or personal financial data.
-
-## Cross-repository governance
-
-The current cross-repository inventory and relationship rules are maintained in [docs/REPOSITORY-RELATIONSHIP-REGISTRY.md](docs/REPOSITORY-RELATIONSHIP-REGISTRY.md) and classified in [docs/OWNERSHIP-STATUS-REGISTER.md](docs/OWNERSHIP-STATUS-REGISTER.md). Every confirmed personal-owned active repository should link back to that registry and maintain a local `docs/PORTFOLIO-RELATIONSHIPS.md`.
-
-Related personal surface: https://faroukpandor.vercel.app/ — confirmed on 2026-11-09 via Vercel project `faroukpandor` to deploy from private repository `faroukpandor/FAROUK-PANDOR` (not the legacy `faroukpandor` Hugo starter fork).
+The Pages workflow deploys only the allowlisted static site artifact. Internal FPCC records are not required for a public website build.
