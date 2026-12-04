@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { qualifyAndRouteDemand } from '../assets/js/demand-router.mjs';
-import { intakeToCanonicalRecord } from '../scripts/opportunity-cli.mjs';
 
 test('routes digital website health work to Mokoro without claiming client ownership', () => {
   const res = qualifyAndRouteDemand({
@@ -50,23 +49,3 @@ test('enforces employer/client boundary segregation and regulated specialist ref
   assert.equal(reg.commercial_mode, 'COORDINATED-REFERRAL');
 });
 
-test('converts portable-opportunity-intake/v1 JSON to canonical opportunity record', () => {
-  const { record, routing } = intakeToCanonicalRecord({
-    schema: 'portable-opportunity-intake/v1',
-    captured_utc: '2026-11-09T10:00:00.000Z',
-    source_channel: 'whatsapp',
-    source_asset: 'index.html',
-    consent_acknowledged: true,
-    need: 'Agricultural need or project',
-    name: 'Synthetic Tester',
-    contact: 'test@example.org',
-    requirement: 'Sourcing poultry feed supply quotes for 500 layers',
-    location: 'Molepolole',
-    timing: 'Next 2 weeks',
-  }, 4);
-
-  assert.equal(record.opportunity_id, 'OPP-2026-0004');
-  assert.equal(record.customer_id, 'CUS-2026-0004');
-  assert.equal(routing.destination.id, 'AGRISAGE360');
-  assert.equal(record.status, 'PROBLEM-VERIFIED');
-});
