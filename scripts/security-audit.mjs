@@ -7,8 +7,8 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 const hasSensitiveLeak = (text) => ({
-  hasSecretPattern: /(?:gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|(?:api[_-]?key|access[_-]?token|client[_-]?secret)\\s*[:=]\\s*[\\"'][^\\"']{12,})/i.test(text),
-  hasLocalPhoneNumber: /(?:\\+267|00267|\\b7[1-9]\\d{6}\\b)/.test(text),
+  hasSecretPattern: /(?:gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|(?:api[_-]?key|access[_-]?token|client[_-]?secret)\s*[:=]\s*["'][^"']{12,})/i.test(text),
+  hasLocalPhoneNumber: /(?:\+267|00267|\b7[1-9]\d{6}\b)/.test(text),
 });
 
 const ROOT = new URL('..', import.meta.url);
