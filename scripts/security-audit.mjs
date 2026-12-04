@@ -117,6 +117,29 @@ for (const relPath of PUBLIC_DATA_FILES) {
   });
 }
 
+// These datasets remain tracked in the public source repository even though the
+// Pages artifact excludes them. Keep scanning them for accidental sensitive data.
+const INTERNAL_TRACKED_DATA_FILES = [
+  'data/repository-inventory.json',
+  'data/portfolio-opportunity-register.json',
+  'data/portfolio-opportunity-register.csv',
+  'data/portfolio-dashboard-summary.json',
+  'data/next-actions/NEXT-ACTION-QUEUE.json',
+  'data/next-actions/NEXT-ACTION-QUEUE.csv',
+  'data/market-signals/SIGNAL-DIGEST.json',
+  'data/market-signals/SIGNAL-DIGEST.md',
+];
+for (const relPath of INTERNAL_TRACKED_DATA_FILES) {
+  const fileUrl = new URL(relPath, ROOT);
+  if (!existsSync(fileUrl)) continue;
+  const content = readFileSync(fileUrl, 'utf8');
+  pass(() => {
+    const leak = hasSensitiveLeak(content);
+    assert.equal(leak.hasSecretPattern, false, `${relPath}: secret pattern detected in tracked internal data`);
+    assert.equal(leak.hasLocalPhoneNumber, false, `${relPath}: local phone number detected in tracked internal data`);
+  });
+}
+
 pass(() => {
   const pagesYml = readFileSync(new URL('.github/workflows/pages.yml', ROOT), 'utf8');
   assert.equal(/^\s*path:\s*\.\s*$/m.test(pagesYml), false, '.github/workflows/pages.yml must stage an allowlisted _site directory, not "."');
