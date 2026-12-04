@@ -41,6 +41,6 @@ The Pages workflow deploys only the allowlisted static site artifact. Internal F
 
 The working-document and research areas previously stored under `docs/`, together with raw `data/market-signals/` snapshots, have been preserved in the private FPCC control centre and are being removed from this public source tree. Their file-level preservation index is maintained privately in FPCC.
 
-The public repository retains only approved public-facing site assets, the reviewed `data/public-projects.json` manifest, and generic templates/schemas that remain under a separate publication and intellectual-property review. A file being excluded from the live Pages artifact does not make its GitHub source private.
+The public repository retains only approved public-facing site assets and the reviewed `data/public-projects.json` manifest. Internal operating templates and schemas are maintained in private FPCC; selected, deliberately published resources may be released separately after review. A file being excluded from the live Pages artifact does not make its GitHub source private.
 
 Public Git history still contains earlier versions of migrated material. This current-source cleanup does not erase historical commits, forks, clones or caches; historical exposure remediation is tracked separately.
