@@ -39,4 +39,8 @@ The Pages workflow deploys only the allowlisted static site artifact. Internal F
 
 ## Content-boundary status
 
-Internal customer-discovery shortlists, commercial pipeline registers, operating briefs and portfolio-control specifications are maintained in private FPCC, not in this public repository. Selected technical and public-interest research notes may remain in the repository, but the remaining documentation and templates are still undergoing content review; their presence should not be interpreted as approval to publish private customer, supplier or commercial records.
+The working-document and research areas previously stored under `docs/`, together with raw `data/market-signals/` snapshots, have been preserved in the private FPCC control centre and are being removed from this public source tree. Their file-level preservation index is maintained privately in FPCC.
+
+The public repository retains only approved public-facing site assets, the reviewed `data/public-projects.json` manifest, and generic templates/schemas that remain under a separate publication and intellectual-property review. A file being excluded from the live Pages artifact does not make its GitHub source private.
+
+Public Git history still contains earlier versions of migrated material. This current-source cleanup does not erase historical commits, forks, clones or caches; historical exposure remediation is tracked separately.
