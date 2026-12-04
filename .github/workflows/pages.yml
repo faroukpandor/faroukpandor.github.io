@@ -1,51 +1,100 @@
-name: Deploy GitHub Pages
+name: Validate and Deploy Public Site
+
 on:
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - 'data/market-signals/**'
   push:
     branches: [main]
+    paths-ignore:
+      - 'data/market-signals/**'
   workflow_dispatch:
+
 permissions:
   contents: read
-  pages: write
-  id-token: write
+
 concurrency:
-  group: pages
+  group: public-site-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+  validate:
+    name: Validate public site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Run automated unit & site-integrity tests
+      - name: Run unit tests
         run: npm test
-      - name: Check public portfolio, inventory, security audit & dashboard sync
-        run: npm run verify
-      - name: Assemble clean public _site artifact (exclude docs, raw snapshots, documents and tests)
+      - name: Run focused public security and portfolio checks
+        run: npm run verify:public
+      - name: Assemble and inspect the public Pages artifact
+        shell: bash
         run: |
+          set -euo pipefail
           rm -rf _site
-          mkdir -p _site/data/next-actions _site/data/market-signals
-          cp *.html robots.txt sitemap.xml _site/
-          cp -R assets _site/
-          cp data/public-projects.json \
-             data/repository-inventory.json \
-             data/portfolio-opportunity-register.json \
-             data/portfolio-opportunity-register.csv \
-             data/portfolio-dashboard-summary.json \
-             _site/data/
-          cp data/next-actions/NEXT-ACTION-QUEUE.json \
-             data/next-actions/NEXT-ACTION-QUEUE.csv \
-             _site/data/next-actions/
-          cp data/market-signals/SIGNAL-DIGEST.json \
-             data/market-signals/SIGNAL-DIGEST.md \
-             _site/data/market-signals/
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+          mkdir -p _site/data
+          cp index.html portfolio.html portfolio-map.html professional-record.html website-health-check.html sourcing-economics.html privacy.html 404.html robots.txt sitemap.xml _site/
+          mkdir -p _site/assets/css _site/assets/img _site/assets/js
+          cp assets/css/site.css _site/assets/css/
+          cp assets/img/og-cover.jpg _site/assets/img/
+          cp assets/js/index-intake.mjs assets/js/print-record.mjs assets/js/health-check.mjs assets/js/sourcing-workbench.mjs assets/js/landed-economics.mjs assets/js/demand-router.mjs _site/assets/js/
+          cp data/public-projects.json _site/data/
+          test ! -e _site/assets/js/opportunity-ops.mjs
+          test ! -e _site/assets/js/portfolio-control.mjs
+          test ! -e _site/portfolio-control.html
+          test ! -e _site/data/repository-inventory.json
+          test ! -e _site/data/portfolio-opportunity-register.json
+          test ! -e _site/data/portfolio-opportunity-register.csv
+          test ! -e _site/data/portfolio-dashboard-summary.json
+          test ! -e _site/data/next-actions
+          test ! -e _site/data/market-signals
+          if grep -R -E 'MOKORO-ENTERPRISE-OS|FAROUKPANDORCONSULTANT|YELLOW-BLUE-CARGO|MORUA-JUNCTION' _site; then
+            echo 'Internal/client repository identifier found in public artifact'
+            exit 1
+          fi
+          echo 'Public Pages artifact allowlist passed.'
+      - name: Upload Pages artifact (main branch only)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+
+  deploy:
+    name: Deploy verified Pages artifact
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Reject a superseded Pages revision
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pushedSha = context.sha;
+            const current = await github.rest.repos.getBranch({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              branch: 'main',
+            });
+            const currentMainSha = current.data.commit.sha;
+            core.info(`Workflow revision: ${pushedSha}`);
+            core.info(`Current main revision: ${currentMainSha}`);
+            if (pushedSha !== currentMainSha) {
+              core.setFailed('Refusing to deploy a stale Pages artifact; a newer main revision exists.');
+            }
       - id: deployment
         uses: actions/deploy-pages@v4
