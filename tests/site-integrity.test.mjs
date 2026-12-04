@@ -9,7 +9,6 @@ const PAGES = [
   'professional-record.html',
   'website-health-check.html',
   'sourcing-economics.html',
-  'portfolio-control.html',
   'privacy.html',
 ];
 
