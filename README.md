@@ -36,3 +36,7 @@ npm run verify
 ```
 
 The Pages workflow deploys only the allowlisted static site artifact. Internal FPCC records are not required for a public website build.
+
+## Content-boundary status
+
+Internal customer-discovery shortlists, commercial pipeline registers, operating briefs and portfolio-control specifications are maintained in private FPCC, not in this public repository. Selected technical and public-interest research notes may remain in the repository, but the remaining documentation and templates are still undergoing content review; their presence should not be interpreted as approval to publish private customer, supplier or commercial records.
