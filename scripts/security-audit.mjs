@@ -132,6 +132,29 @@ pass(() => {
   assert.match(pagesYml, /path:\s*_site\b/, '.github/workflows/pages.yml must upload path: _site');
 });
 
+// These files remain tracked in the public source repository even though they are
+// excluded from the Pages artifact. Continue scanning them for accidental secrets.
+const INTERNAL_TRACKED_DATA_FILES = [
+  'data/repository-inventory.json',
+  'data/portfolio-opportunity-register.json',
+  'data/portfolio-opportunity-register.csv',
+  'data/portfolio-dashboard-summary.json',
+  'data/next-actions/NEXT-ACTION-QUEUE.json',
+  'data/next-actions/NEXT-ACTION-QUEUE.csv',
+  'data/market-signals/SIGNAL-DIGEST.json',
+  'data/market-signals/SIGNAL-DIGEST.md',
+];
+for (const relPath of INTERNAL_TRACKED_DATA_FILES) {
+  const fileUrl = new URL(relPath, ROOT);
+  if (!existsSync(fileUrl)) continue;
+  const content = readFileSync(fileUrl, 'utf8');
+  pass(() => {
+    const leak = hasSensitiveLeak(content);
+    assert.equal(leak.hasSecretPattern, false, `${relPath}: secret pattern detected in tracked internal data`);
+    assert.equal(leak.hasLocalPhoneNumber, false, `${relPath}: local phone number detected in tracked internal data`);
+  });
+}
+
 pass(() => {
   const robots = readFileSync(new URL('robots.txt', ROOT), 'utf8');
   assert.match(robots, /^Disallow:\s*\/documents\/\s*$/m, 'robots.txt must disallow /documents/');
