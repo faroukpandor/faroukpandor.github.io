@@ -1,4 +1,4 @@
-name: Market Signal Monitor
+name: Read-only Market Signal Monitor
 
 on:
   schedule:
@@ -6,91 +6,48 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: market-signal-monitor
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   monitor:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    name: Fetch public source health without persisting snapshots
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - name: Fetch official signal sources
+      - name: Fetch and hash official public sources in runner memory
         shell: bash
         run: |
-          set -e
-          mkdir -p data/market-signals
+          set -euo pipefail
           python - <<'PY'
-          import hashlib, json, pathlib, urllib.request
+          import hashlib, json, urllib.request
           from datetime import datetime, timezone
-          # Use canonical hostnames. The bare gov.bw host serves a certificate
-          # that does not match the hostname, which made one source fail silently
-          # while the job still reported success.
           sources = [
               ('npc-national-development-plans', 'https://www.npc.gov.bw/national-development-plans'),
               ('government-business-opportunities', 'https://www.gov.bw/doing-business/identified-possible-business-opportunities'),
               ('bitc-investment-areas', 'https://www.bitc.co.bw/invest/investment-areas/'),
           ]
-          out = pathlib.Path('data/market-signals')
-          for name, url in sources:
-              try:
-                  req = urllib.request.Request(url, headers={'User-Agent': 'Farouk-Market-Signal-Monitor/1.0'})
-                  body = urllib.request.urlopen(req, timeout=30).read()
-                  record = {
-                      'source': url,
-                      'status': 'FETCHED',
-                      'retrieved_utc': datetime.now(timezone.utc).isoformat(),
-                      'sha256': hashlib.sha256(body).hexdigest(),
-                  }
-                  (out / f'{name}.html').write_bytes(body)
-              except Exception as e:
-                  # Keep the last good HTML snapshot; only the status record changes.
-                  record = {
-                      'source': url,
-                      'status': 'ERROR',
-                      'attempted_utc': datetime.now(timezone.utc).isoformat(),
-                      'error': str(e),
-                  }
-              (out / f'{name}.json').write_text(json.dumps(record, indent=2))
-          PY
-      - name: Report signal health
-        shell: bash
-        run: |
-          python - <<'PY'
-          import json, pathlib
           rows = []
-          for p in sorted(pathlib.Path('data/market-signals').glob('*.json')):
-              d = json.loads(p.read_text())
-              rows.append({
-                  'name': p.stem,
-                  'status': d.get('status', 'UNKNOWN'),
-                  'ts': d.get('retrieved_utc') or d.get('attempted_utc') or 'n/a',
-                  'note': d.get('error', '').replace('|', '/'),
-              })
-          lines = ['| Source | Status | Timestamp (UTC) | Note |', '|---|---|---|---|']
-          for r in rows:
-              lines.append(f"| {r['name']} | {r['status']} | {r['ts']} | {r['note']} |")
-              if r['status'] != 'FETCHED':
-                  print(f"::warning file=data/market-signals/{r['name']}.json::{r['name']} {r['status']}: {r['note']}")
-          healthy = sum(1 for r in rows if r['status'] == 'FETCHED')
-          print(f'{healthy}/{len(rows)} sources fetched')
-          pathlib.Path('signal-health.md').write_text('\n'.join(lines) + '\n')
+          for name, url in sources:
+              checked = datetime.now(timezone.utc).isoformat()
+              try:
+                  req = urllib.request.Request(url, headers={'User-Agent': 'Farouk-Public-Signal-Health/1.0'})
+                  with urllib.request.urlopen(req, timeout=25) as response:
+                      body = response.read()
+                  rows.append({'name': name, 'status': 'FETCHED', 'checked_utc': checked, 'bytes': len(body), 'sha256': hashlib.sha256(body).hexdigest()})
+              except Exception as exc:
+                  rows.append({'name': name, 'status': 'ERROR', 'checked_utc': checked, 'error_type': type(exc).__name__})
+          lines = ['| Public source | Status | Checked (UTC) | Bytes | SHA-256 | Error type |', '|---|---|---|---:|---|---|']
+          for row in rows:
+              lines.append('| {name} | {status} | {checked_utc} | {bytes} | {sha256} | {error_type} |'.format(**{
+                  'name': row['name'], 'status': row['status'], 'checked_utc': row['checked_utc'],
+                  'bytes': row.get('bytes', ''), 'sha256': row.get('sha256', ''), 'error_type': row.get('error_type', '')
+              }))
+          with open(__import__('os').environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+              summary.write('## Public market-signal source health\n\n')
+              summary.write('\n'.join(lines) + '\n')
+          print(f"{sum(1 for row in rows if row['status'] == 'FETCHED')}/{len(rows)} sources fetched")
           PY
-          cat signal-health.md >> "$GITHUB_STEP_SUMMARY"
-          rm signal-health.md
-      - name: Setup Node for signal digest
-        uses: actions/setup-node@v4
-        with:
-          node-version: '24'
-      - name: Normalise & deduplicate market signal digest
-        run: node scripts/market-signals.mjs process
-      - name: Commit changed evidence snapshots
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/market-signals
-          git diff --cached --quiet || git commit -m 'chore: refresh market signal evidence'
-          git push
