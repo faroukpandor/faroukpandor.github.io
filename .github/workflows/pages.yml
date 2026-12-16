@@ -1,39 +1,90 @@
-name: Deploy GitHub Pages
+name: Validate and deploy approved public Pages artifact
+
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
-  pages: write
-  id-token: write
+
 concurrency:
-  group: pages
+  group: public-pages-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+  validate:
+    name: Test and assemble public allowlist
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Run automated unit & site-integrity tests
+      - name: Run unit and site-integrity tests
         run: npm test
-      - name: Check public portfolio integrity and static security
+      - name: Run source security and public-portfolio verification
         run: npm run verify
-      - name: Assemble clean public _site artifact (exclude docs, raw snapshots, documents and tests)
+      - name: Assemble explicit public artifact
+        shell: bash
         run: |
+          set -euo pipefail
           rm -rf _site
-          mkdir -p _site/data
-          cp *.html robots.txt sitemap.xml _site/
-          cp -R assets _site/
+          mkdir -p _site/assets/css _site/assets/img _site/assets/js _site/data
+          cp index.html portfolio.html portfolio-map.html professional-record.html website-health-check.html sourcing-economics.html privacy.html 404.html robots.txt sitemap.xml _site/
+          cp assets/css/site.css _site/assets/css/
+          cp assets/img/og-cover.jpg _site/assets/img/
+          cp assets/js/index-intake.mjs assets/js/print-record.mjs assets/js/health-check.mjs assets/js/sourcing-workbench.mjs assets/js/landed-economics.mjs assets/js/demand-router.mjs _site/assets/js/
           cp data/public-projects.json _site/data/
+          test ! -e _site/assets/js/opportunity-ops.mjs
+          test ! -e _site/docs
+          test ! -e _site/data/market-signals
+          test ! -e _site/data/repository-inventory.json
+          echo 'Approved Pages artifact contents:'
+          find _site -type f -print | sort
+      - name: Upload assembled site for deployment job
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-site
+          path: _site/
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    name: Deploy current main only
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject a stale deployment commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          latest="$(git ls-remote origin refs/heads/main | awk '{print $1}')"
+          if [ "$latest" != "$GITHUB_SHA" ]; then
+            echo "::error::Refusing to deploy stale commit $GITHUB_SHA; current main is $latest"
+            exit 1
+          fi
+      - name: Download validated public artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: public-site
+          path: _site
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
           path: _site
       - id: deployment
