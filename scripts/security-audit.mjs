@@ -21,6 +21,7 @@ const PUBLIC_HTML_PAGES = [
   'website-health-check.html',
   'sourcing-economics.html',
   'privacy.html',
+  'life-equations.html',
   '404.html',
 ];
 
