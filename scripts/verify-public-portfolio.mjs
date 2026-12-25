@@ -11,6 +11,7 @@ const allPages = [
   'website-health-check.html',
   'sourcing-economics.html',
   'privacy.html',
+  'life-equations.html',
   '404.html',
 ];
 const manifest = JSON.parse(readFileSync(new URL('../data/public-projects.json', import.meta.url), 'utf8'));

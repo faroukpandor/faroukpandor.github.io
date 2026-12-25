@@ -34,7 +34,7 @@ jobs:
           set -euo pipefail
           rm -rf _site
           mkdir -p _site/assets/css _site/assets/img _site/assets/js _site/data
-          cp index.html portfolio.html portfolio-map.html professional-record.html website-health-check.html sourcing-economics.html privacy.html 404.html robots.txt sitemap.xml _site/
+          cp index.html portfolio.html portfolio-map.html professional-record.html website-health-check.html sourcing-economics.html privacy.html life-equations.html 404.html robots.txt sitemap.xml _site/
           cp assets/css/site.css _site/assets/css/
           cp assets/img/og-cover.jpg _site/assets/img/
           cp assets/js/index-intake.mjs assets/js/print-record.mjs assets/js/health-check.mjs assets/js/sourcing-workbench.mjs assets/js/landed-economics.mjs assets/js/demand-router.mjs _site/assets/js/
