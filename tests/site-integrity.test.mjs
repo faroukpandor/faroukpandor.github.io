@@ -10,6 +10,7 @@ const PAGES = [
   'website-health-check.html',
   'sourcing-economics.html',
   'privacy.html',
+  'life-equations.html',
 ];
 
 test('all public HTML pages pass CSS class coverage and balanced landmark parity', () => {
